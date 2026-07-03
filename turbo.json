@@ -1,0 +1,35 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+
+  "tasks": {
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "dependsOn": ["^build"],
+      "outputs": [
+        "dist/**",
+        "build/**",
+        ".next/**",
+        ".vercel/**",
+        "!.next/cache/**"
+      ]
+    },
+
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+
+    "test": {
+      "outputs": ["coverage/**"]
+    },
+
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "schoolapp",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.23.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:push": "pnpm --filter @school/db run db:push",
+    "db:generate": "pnpm --filter @school/db run prisma:generate",
+    "db:migrate": "pnpm --filter @school/db run db:migrate",
+    "db:seed": "pnpm --filter @school/db run db:seed",
+    "db:studio": "pnpm --filter @school/db run db:studio",
+    "postinstall": "pnpm --filter @school/db run prisma:generate"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

@@ -1,0 +1,179 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  name        String           @unique
+  description String?
+  users       User[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id     Int              @id @default(autoincrement())
+  name   String           @unique
+  module String?
+  roles  RolePermission[]
+}
+
+model RolePermission {
+  id           Int        @id @default(autoincrement())
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@unique([roleId, permissionId])
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+model User {
+  id                  Int                   @id @default(autoincrement())
+  firstName           String
+  lastName            String
+  email               String                @unique
+  phoneNumber         String                @unique
+  password            String
+  roleId              Int
+  role                Role                  @relation(fields: [roleId], references: [id])
+  status              Status                @default(ACTIVE)
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  deletedAt           DateTime?
+  Student             Student?
+  StudentAcademicInfo StudentAcademicInfo[]
+  TeacherAcademicInfo TeacherAcademicInfo[]
+  Teacher             Teacher?
+}
+
+model StudentAcademicInfo {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id])
+  sessionId     Int
+  session    Session      @relation(fields: [sessionId], references: [id])
+  // classId     Int
+  // class      Class      @relation(fields: [classId], references: [id])
+  rollNumber String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+
+  @@index([userId])
+}
+
+model Student {
+  id               Int       @id @default(autoincrement())
+  userId           Int       @unique
+  user             User      @relation(fields: [userId], references: [id])
+  admissionDate    DateTime
+  dateOfBirth      DateTime?
+  gender           String
+  religion         String?
+  caste            String?
+  bloodGroup       String?
+  disability       String?
+  disease          String?
+  fatherName       String?
+  motherName       String?
+  guardianName     String?
+  emergencyContact String?
+  address1         String?
+  address2         String?
+  notes            String?
+  studentImage     String?
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model TeacherAcademicInfo {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  sessionId     Int
+  session    Session      @relation(fields: [sessionId], references: [id])
+  // classId     Int
+  // class      Class      @relation(fields: [classId], references: [id])
+  subject   String
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Teacher {
+  id               Int       @id @default(autoincrement())
+  userId           Int       @unique
+  user             User      @relation(fields: [userId], references: [id])
+  joiningDate      DateTime
+  dateOfBirth      DateTime?
+  gender           String
+  religion         String?
+  caste            String?
+  bloodGroup       String?
+  disability       String?
+  fatherName       String?
+  motherName       String?
+  emergencyContact String?
+  address1         String?
+  address2         String?
+  notes            String?
+  teacherImage     String?
+  section          Section?
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  name      String   // 2024-2025
+  // schoolId  Int
+  // school    School   @relation(fields: [schoolId], references: [id])
+
+  students  StudentAcademicInfo[]
+  teachers  TeacherAcademicInfo[]
+
+  // @@unique([schoolId, name])
+}
+
+model Class   {
+  id          Int       @id @default(autoincrement())
+  name        String
+  sections    Section[]
+  subjects    Subject[]
+  createdAt   DateTime @default(now())
+}
+
+model Section {
+  id         Int       @id @default(autoincrement())
+  name       String
+  classId    Int
+  class      Class     @relation(fields: [classId], references: [id])
+  teacherId  Int       @unique
+  teacher    Teacher      @relation(fields: [teacherId], references: [id])
+  createdAt  DateTime  @default(now())
+}
+
+model Subject {
+  id          Int       @id @default(autoincrement())
+  name        String
+  classId     Int
+  class       Class     @relation(fields: [classId], references: [id])
+  fullMarks   Int
+  passMarks   Int
+  code        String
+  createdAt   DateTime @default(now())
+}

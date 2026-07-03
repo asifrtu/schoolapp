@@ -1,0 +1,25 @@
+{
+  "extends": "@school/typescript-config/node",
+
+  "compilerOptions": {
+    "moduleResolution": "NodeNext",   // ✅ ADD THIS
+    "module": "NodeNext",             // ✅ ADD THIS
+
+    "baseUrl": ".",
+    "paths": {
+       "@/*": ["./src/*"],
+      "@school/ui": ["packages/ui/src"],
+      "@school/typescript-config/*": ["packages/typescript-config/*"],
+      "@school/db/*": ["packages/db/*"],
+      "@school/shared/*": ["packages/shared/*"]
+    },
+
+    "outDir": "dist",
+    "rootDir": "src",
+    "noEmit": false,
+    "declaration": false,
+    "esModuleInterop": true
+  },
+
+  "include": ["src"]
+}

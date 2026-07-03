@@ -1,0 +1,10 @@
+{
+  "name": "@school/typescript-config",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./react": "./react.json",
+    "./node": "./node.json",
+    "./base": "./base.json"
+  }
+}
